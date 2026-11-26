@@ -8,6 +8,8 @@ enviar lembretes por WhatsApp e copiar backup para a nuvem.
 * Banco **SQLite em modo WAL**, com índices, migrações versionadas e backup automático;
 * Empacotamento em **`AgendaPro.exe`** com PyInstaller (portátil, sem instalação).
 
+![Dashboard do AgendaPro](capturas/01-dashboard.png)
+
 As telas foram aprovadas antes da codificação — os mockups vetoriais estão em
 [mockups/](mockups) e as capturas do sistema real em [capturas/](capturas).
 

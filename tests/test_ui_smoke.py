@@ -310,6 +310,38 @@ def test_dialogo_agendamento_valida_conflito(janela, aplicativo):
     dialogo.reject()
 
 
+def test_dialogo_agendamento_nao_confunde_data_com_horario(janela, aplicativo):
+    """Regressão: os sinais de data/duração passavam QDate e int como "horário
+    preferido", e o resumo tentava formatar isso como hora."""
+    from datetime import datetime as _datetime
+
+    from PySide6.QtCore import QDate
+
+    pagina = janela.paginas["agenda"]
+    existente = pagina.repo.listar_periodo(*pagina._periodo)[0]
+    dialogo = DialogoAgendamento(janela, agendamento_id=int(existente.id))
+    aplicativo.processEvents()
+
+    escolhido = dialogo.seletor.selecionado()
+    assert escolhido is None or isinstance(escolhido, _datetime), \
+        f"horário escolhido deveria ser datetime, veio {type(escolhido).__name__}"
+    assert ":" in dialogo.linhas["quando"].text()
+
+    # mudar a data por código dispara dateChanged: nada de QDate virando horário
+    dialogo.campo_data.setDate(QDate.currentDate().addDays(1))
+    aplicativo.processEvents()
+    escolhido = dialogo.seletor.selecionado()
+    assert escolhido is None or isinstance(escolhido, _datetime)
+    assert ":" in dialogo.linhas["quando"].text()
+
+    # idem para a duração (valueChanged manda int)
+    dialogo.campo_duracao.setValue(45)
+    aplicativo.processEvents()
+    escolhido = dialogo.seletor.selecionado()
+    assert escolhido is None or isinstance(escolhido, _datetime)
+    dialogo.reject()
+
+
 def test_sugestao_de_encaixe(janela, aplicativo):
     dialogo = DialogoAgendamento(janela)
     aplicativo.processEvents()

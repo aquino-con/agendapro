@@ -252,7 +252,7 @@ class DialogoAgendamento(DialogoBase):
         self.campo_data.setCalendarPopup(True)
         self.campo_data.setDisplayFormat("dd/MM/yyyy")
         self.campo_data.setDate(QDate.fromString((dia or date.today()).isoformat(), Qt.ISODate))
-        self.campo_data.dateChanged.connect(self._recarregar_slots)
+        self.campo_data.dateChanged.connect(lambda _: self._recarregar_slots())
 
         self.campo_duracao = QSpinBox()
         self.campo_duracao.setRange(5, 720)
@@ -260,7 +260,7 @@ class DialogoAgendamento(DialogoBase):
         self.campo_duracao.setSuffix(" min")
         self.campo_duracao.setValue(config.DURACAO_PADRAO_MIN)
         self.campo_duracao.setMinimumHeight(40)
-        self.campo_duracao.valueChanged.connect(self._recarregar_slots)
+        self.campo_duracao.valueChanged.connect(lambda _: self._recarregar_slots())
 
         self.campo_valor = dinheiro()
         self.campo_desconto = dinheiro()
@@ -457,6 +457,10 @@ class DialogoAgendamento(DialogoBase):
         return self.campo_data.date().toPython()
 
     def _recarregar_slots(self, preferido: datetime | None = None) -> None:
+        # aceita ser chamado como slot de sinal, mas só um datetime serve como
+        # "horário preferido" (QDate/int vindos de sinais são ignorados)
+        if not isinstance(preferido, datetime):
+            preferido = None
         profissional_id = self._profissional_atual()
         dia = self._data_atual()
         duracao = self.campo_duracao.value()
@@ -515,7 +519,7 @@ class DialogoAgendamento(DialogoBase):
         self.linhas["servico"].setText(self.combo_servico.currentText().split("  ·  ")[0] or "—")
         self.linhas["profissional"].setText(self.combo_prof.currentText() or "—")
         inicio = self.seletor.selecionado() or self._sugestao
-        if inicio:
+        if isinstance(inicio, datetime):
             self.linhas["quando"].setText(f"{utils.data_br(inicio)} às {inicio:%H:%M}")
         else:
             self.linhas["quando"].setText(f"{utils.data_br(self._data_atual())} — escolha um horário")

@@ -1,0 +1,12 @@
+# Normaliza os fins de linha no repositório (o projeto é desenvolvido no Windows)
+* text=auto eol=lf
+
+# Scripts do Windows e arquivos gerados mantêm o formato original
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.exe   binary
+*.ico   binary
+*.png   binary
+*.svg   text eol=lf
+*.sql   text eol=lf

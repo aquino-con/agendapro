@@ -1,0 +1,6 @@
+# Dependências do AgendaPro
+# Instalação: python -m pip install -r requirements.txt
+
+PySide6>=6.6            # interface gráfica (Qt) — inclui QtSvg para os ícones
+PyInstaller>=6.0        # empacotamento do AgendaPro.exe
+pytest>=8.0             # testes automatizados

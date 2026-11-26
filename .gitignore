@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------- dados locais
+# banco, backups e logs do usuário NUNCA vão para o repositório
+dados/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+
+# ---------------------------------------------------------------- build
+build/
+dist/
+*.spec
+assets/agenda.ico
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ---------------------------------------------------------------- ambiente
+.venv/
+venv/
+env/
+.python-version
+
+# ---------------------------------------------------------------- testes
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------------------------------------------------------------- editores e SO
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------------------------------------------------------------- temporários
+*.tmp
+*.bak
+~$*
